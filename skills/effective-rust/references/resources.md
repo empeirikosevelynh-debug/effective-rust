@@ -82,12 +82,27 @@ the sources (see the licence note at the end).
 
 ## Crate discovery
 
+The process lives in `discovery.md`. This table is the locator.
+
 | Resource | URL | When |
 |---|---|---|
-| blessed.rs | https://blessed.rs/crates | First stop for "which crate for X" |
-| docs.rs | https://docs.rs/ | Read the exact API before calling it |
-| lib.rs | https://lib.rs/ | Compare alternatives, see maintenance and download trends |
-| crates.io | https://crates.io/ | Versions, owners, repository links |
+| lib.rs | https://lib.rs/ | Preferred starting point: discovery and ranking |
+| crates.io | https://crates.io/ | Official metadata; `cargo search "keyword"` |
+| docs.rs | https://docs.rs/ | Read the exact API at the version you intend to pin |
+| RustSec | https://rustsec.org/ | Advisory database; flag active advisories before adopting |
+| blessed.rs | https://blessed.rs/crates | Curated shortlist for common categories |
+
+Companion skills (install alongside effective-rust; see `discovery.md`):
+
+- **actionbook/rust-skills**: `npx skills add actionbook/rust-skills`, or
+  `/plugin marketplace add actionbook/rust-skills` then
+  `/plugin install rust-skills@rust-skills`
+- **rust-crate-discovery**:
+  `npx skills add full-stack-skills/rust-skills --skill rust-crate-discovery -a claude-code`
+- **github-deep-research**:
+  `npx skills add bytedance/deer-flow --skill github-deep-research -a claude-code`
+- **BeautifulRust**: `/plugin marketplace add morganlinton/BeautifulRust`
+  then `/plugin install beautiful-rust@beautiful-rust`
 
 ## RFCs
 

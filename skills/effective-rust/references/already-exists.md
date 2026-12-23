@@ -3,7 +3,8 @@
 Use this file whenever you are about to write a helper or add a dependency.
 Column one is the thing agents keep hand-writing; column two is what to use
 instead. Version numbers mark items newer than Rust 1.70, so check the
-project's `rust-version` before using them.
+project's `rust-version` before using them. If none of these tables name
+what you need, follow `discovery.md` before writing the helper yourself.
 
 ## Standard library
 
@@ -155,7 +156,9 @@ Check `Cargo.toml` first: a dependency that is already there wins over a
 better-looking new one. Confirm maintenance and MSRV with `cargo info <crate>`
 and docs.rs. The crate names below are common ecosystem knowledge; the
 short notes are this skill's own. Keep https://blessed.rs/crates open when
-choosing between alternatives, it is more complete and more current.
+choosing between alternatives, it is more complete and more current. When
+the table does not settle the choice, or the named crate fails maintenance,
+MSRV, licence or RustSec, follow `discovery.md`.
 
 | Need | Reach for | Notes |
 |---|---|---|

@@ -34,7 +34,10 @@ order and stop at the first hit:
    A dependency such as `itertools`, `bytes`, `winnow` or `tokio` often already
    provides what you are about to write, and the crate may already have a
    private helper for it.
-3. **The ecosystem.** Check https://blessed.rs/crates and `cargo info <crate>`.
+3. **The ecosystem.** Follow the process in `references/discovery.md`
+   (lib.rs → scoring skills → progressive GitHub research → docs.rs +
+   RustSec). Prefer actionbook/rust-skills for live version and docs
+   signals. Check https://blessed.rs/crates and `cargo info <crate>`.
    Adding a dependency is a visible decision: check maintenance, licence,
    MSRV, transitive size (`cargo tree -p <crate>`), and copy the project's
    `default-features = false` convention if it uses one. Say in your summary
@@ -196,7 +199,7 @@ prevents the most common mistake for that task. Full URLs live in
 | Design or change a `pub` API in a library | `references/api-design.md`; Rust API Guidelines checklist; RFC 1105 (API evolution), RFC 344 and 199 (naming); Google Rust Style Guide (traits, naming, `#[must_use]`); Effective Rust Items 1–13, 22–24 |
 | Lay out modules, name files, modules, constructors or accessors | Modules and crates section of `references/patterns.md`; Google Rust Style Guide (code organisation, naming) |
 | Define an error type or choose an error strategy | `references/errors.md`; Effective Rust Item 4; `thiserror` and `anyhow` docs |
-| Add a dependency | `references/already-exists.md`; blessed.rs; the crate's docs.rs page; Effective Rust Items 25–26 |
+| Add a dependency | `references/discovery.md`; `references/already-exists.md`; blessed.rs; the crate's docs.rs page; Effective Rust Items 25–26 |
 | Call a crate API you have not used in this session | Its docs.rs page at the version pinned in `Cargo.lock`. Never guess method names or signatures |
 | Write a safe wrapper over C or OS APIs | Boundary types section of `references/unsafe-ffi.md` |
 | Write `unsafe`, FFI, `#[repr]`, raw pointers or `transmute` | `references/unsafe-ffi.md`; the Rustonomicon; Unsafe Code Guidelines; then run Miri |
@@ -318,6 +321,7 @@ Read the one that matches the task; each is self-contained.
 | File | Read when |
 |---|---|
 | `references/already-exists.md` | About to write a helper, or about to add a dependency |
+| `references/discovery.md` | About to search the ecosystem or choose a crate to add |
 | `references/resources.md` | You need the URL for any book, guide or doc named in this skill |
 | `references/patterns.md` | Implementing types, ownership, control flow, modules |
 | `references/anti-patterns.md` | Reviewing code, or unsure whether a construct is idiomatic |
