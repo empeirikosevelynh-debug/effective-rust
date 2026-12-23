@@ -4,6 +4,8 @@ A Claude Code skill (packaged as a plugin) that steers coding agents toward
 idiomatic Rust: reuse `std` and well-known crates instead of reinventing them,
 follow a fixed set of patterns and anti-patterns, read the right reference
 before specific kinds of work, and run the check/clippy/test/fmt loop.
+When a new crate is needed, `references/discovery.md` is the gate for
+search, scoring and adoption.
 
 ## Install
 
@@ -28,6 +30,7 @@ skills/effective-rust/
 ├── SKILL.md                 # lookup order, workflow, read-before-you-do gates, pattern and anti-pattern lists
 ├── references/
 │   ├── already-exists.md    # std APIs and crates agents keep re-implementing
+│   ├── discovery.md         # crate search, scoring and the add-a-dependency gate
 │   ├── resources.md         # every book, guide and doc the skill cites, with URLs
 │   ├── patterns.md          # idioms and design patterns with snippets
 │   ├── anti-patterns.md     # what to refuse and what to do instead
@@ -59,7 +62,8 @@ The skill links to its sources and summarises them in its own words; it
 does not reproduce their text. Effective Rust (David Drysdale, CC BY-NC-ND
 4.0), the Rust API Guidelines and RFCs (MIT OR Apache-2.0), Rust Design
 Patterns (MPL-2.0), the official Rust, Cargo and rustdoc books, blessed.rs
-(crate names only), the Google Rust Style Guide (CC BY 3.0), the Tokio
+(crate names only), lib.rs, crates.io, docs.rs and RustSec for crate
+discovery, the Google Rust Style Guide (CC BY 3.0), the Tokio
 tutorial and Alice Ryhl's async posts. The full
 list with URLs and licences is in
 `skills/effective-rust/references/resources.md`.
