@@ -222,6 +222,7 @@ prevents the most common mistake for that task. Full URLs live in
 | Write tests, benches, fuzzers | `references/tooling.md`; Effective Rust Item 30; Book ch. 11; proptest, insta, cargo-fuzz books |
 | Choose a collection type | `std::collections` "When should you use which collection?" |
 | Make a library `no_std` | Effective Rust Item 33; Embedded Rust Book |
+| Port or migrate another language to Rust, or build a spec-first CLI | Companion skill **rust-anything** (`erkamyaman/rust-anything`, see `references/discovery.md`) for record/replay/diff/gate; this skill governs crate choice and idiomatic Rust |
 | Fail to fix a compiler error on the first try | `rustc --explain E0xxx`; the Rust Error Codes Index; RFC 1023 for orphan-rule errors (E0117, E0210) |
 | Silence a lint | That lint's page in the Clippy lint list, to learn what it protects against |
 

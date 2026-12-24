@@ -103,6 +103,11 @@ Companion skills (install alongside effective-rust; see `discovery.md`):
   `npx skills add bytedance/deer-flow --skill github-deep-research -a claude-code`
 - **BeautifulRust**: `/plugin marketplace add morganlinton/BeautifulRust`
   then `/plugin install beautiful-rust@beautiful-rust`
+- **rust-anything** (https://github.com/erkamyaman/rust-anything):
+  `npx skills add erkamyaman/rust-anything -g -a claude-code`, or
+  `/plugin marketplace add erkamyaman/rust-anything` then
+  `/plugin install rust-anything@rust-anything` (needs the
+  `rust-anything` CLI on `PATH`: `cargo install rust-anything`)
 
 ## RFCs
 

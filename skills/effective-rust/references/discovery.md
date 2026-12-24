@@ -80,6 +80,21 @@ docs.rs, the crate's repository, RustSec) and still stop at a shortlist.
   Core for writing and reviewing once a crate is chosen. Idiomatic
   patterns, review with citations and fixes, plus a tested clippy config.
 
+- **rust-anything** (`erkamyaman/rust-anything`)
+  Skills-only: `npx skills add erkamyaman/rust-anything -g -a claude-code`
+  Full plugin (skill + MCP server):
+  `/plugin marketplace add erkamyaman/rust-anything`
+  then `/plugin install rust-anything@rust-anything`
+  (requires the CLI on `PATH`: `cargo install rust-anything`, or
+  `npm install -g rust-anything`).
+
+  Owns the ground-truth loop for porting or migrating code from another
+  language (TS/JS, Python, Go, C, Ruby, Java, Kotlin, PHP, C#, PowerShell,
+  Swift) to Rust — `worth-it`, `record`/`diff`/`gate`, `whole-app`, and
+  spec-first new CLIs (`new`/`spec check`). Keep it scoped to verification
+  and migration workflow; let this file govern crate selection and
+  `effective-rust` govern the Rust code you write.
+
 ## Workflow
 
 This is a gate. Run it, pick, and go back to writing code. Trigger it both
