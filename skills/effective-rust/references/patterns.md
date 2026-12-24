@@ -62,8 +62,8 @@ impl Connection<Connected> {
 Use a builder when a constructor would need more than about three optional
 values, or when some fields are required and some are not. Consuming builders
 (`self` by value) chain naturally and avoid cloning; borrowed builders
-(`&mut self`) suit loops. If the project already depends on `bon` or
-`typed-builder`, use that instead of hand-writing one.
+(`&mut self`) suit loops. Prefer `bon` or `typed-builder` (reuse if present,
+or add via `discovery.md`) instead of hand-writing a non-trivial builder.
 
 ```rust
 #[derive(Debug, Default)]
@@ -506,10 +506,11 @@ impl_encode_int!(u8, u16, u32, u64, i8, i16, i32, i64);
 ```
 
 Keep the macro private to its module, keep its body a plain `impl`, and
-expand it with `cargo expand` when debugging. Do not add a proc-macro crate
-to a project: it adds a compilation unit that every dependent waits on and
-code that nobody can jump into. Consuming derives from existing
-dependencies (`serde`, `thiserror`, `clap`) is fine.
+expand it with `cargo expand` when debugging. Do not author a new proc-macro
+crate for one-off derives: it adds a compilation unit that every dependent
+waits on and code that nobody can jump into. Consuming derives from existing
+or well-maintained community crates (`serde`, `thiserror`, `clap`, `bon`,
+`typed-builder`, `strum`) is fine.
 
 ## Testing shapes [Item 30]
 

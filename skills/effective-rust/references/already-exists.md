@@ -180,7 +180,7 @@ MSRV, licence or RustSec, follow `discovery.md`.
 | Insertion-ordered map | `indexmap` | |
 | Small/stack vectors | `smallvec`, `arrayvec`, `tinyvec` | Measure first |
 | Bitflags | `bitflags` | API Guidelines C-BITFLAG |
-| Builders | `bon`, `typed-builder` | Hand-write when the project has neither |
+| Builders | `bon`, `typed-builder` | Reuse if present, or add via `discovery.md` over hand-writing non-trivial builders |
 | Enum string names, iteration | `strum` | |
 | Bytes buffers | `bytes` | Network code, zero-copy slices |
 | Parsing | `winnow` or `nom` | Do not write recursive-descent by hand for non-trivial grammars |

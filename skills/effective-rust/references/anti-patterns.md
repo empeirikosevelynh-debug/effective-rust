@@ -334,8 +334,8 @@ dependent waits on the proc-macro crate, and errors point into expansions.
 
 **Instead:** traits with blanket impls, generics, const generics,
 `impl Trait`. A single private `macro_rules!` for "implement this trait for
-each of these types" is the accepted exception. Derives from existing
-dependencies are fine to consume.
+each of these types" is the accepted exception. Derives from existing or
+well-maintained community dependencies are fine to consume.
 
 ## Tests that test the standard library
 

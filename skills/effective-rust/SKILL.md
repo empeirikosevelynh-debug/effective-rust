@@ -34,16 +34,21 @@ order and stop at the first hit:
    A dependency such as `itertools`, `bytes`, `winnow` or `tokio` often already
    provides what you are about to write, and the crate may already have a
    private helper for it.
-3. **The ecosystem.** Follow the process in `references/discovery.md`
+3. **The ecosystem.** Take a liberal, crate-first posture: welcome
+   well-maintained, modern, high-quality community crates both to prevent
+   hand-rolled code up front and to replace existing hand-rolled code while
+   preserving observable behaviour. Follow `references/discovery.md`
    (lib.rs → scoring skills → progressive GitHub research → docs.rs +
-   RustSec). Prefer actionbook/rust-skills for live version and docs
-   signals. Check https://blessed.rs/crates and `cargo info <crate>`.
-   Adding a dependency is a visible decision: check maintenance, licence,
-   MSRV, transitive size (`cargo tree -p <crate>`), and copy the project's
-   `default-features = false` convention if it uses one. Say in your summary
-   that you added it and why.
-4. **Write it**, as small as possible, private unless it is part of the API,
-   next to its only call site, with a test.
+   RustSec), treating `rust-crate-discovery`'s score as a health signal rather
+   than a popularity gate against newer or niche crates. Prefer
+   actionbook/rust-skills for live version and docs signals. Check
+   https://blessed.rs/crates and `cargo info <crate>`. Adding a dependency is
+   a visible decision: check maintenance, licence, MSRV, transitive size
+   (`cargo tree -p <crate>`), and copy the project's `default-features = false`
+   convention if it uses one. Say in your summary that you added it and why.
+4. **Write it**, only when steps 1–3 do not yield a fit — as small as
+   possible, private unless it is part of the API, next to its only call site,
+   with a test.
 
 Treat "I will just write a quick version" as a signal to run the lookup, not
 to skip it.
@@ -113,8 +118,9 @@ to skip it.
   crate's API, re-exported from `lib.rs`.
 - Traits, generics, blanket impls and const generics come before macros. A
   `macro_rules!` is justified for repetition the type system cannot express
-  (implementing a trait for every integer type). Do not add proc-macro
-  crates; using derive macros from existing dependencies is fine.
+  (implementing a trait for every integer type). Do not author new proc-macro
+  crates for one-off derives; consuming derive macros from existing or
+  well-maintained community crates is fine.
 
 ### Implement
 
@@ -228,7 +234,8 @@ Details and snippets in `references/patterns.md`.
 - **Typestate** for state machines and protocols so illegal transitions do not
   compile.
 - **Builder** when a constructor would take more than three optional values.
-  Use `bon` or `typed-builder` if the project already depends on one.
+  Prefer `bon` or `typed-builder` (reuse if present, or add via
+  `references/discovery.md`) instead of hand-writing a non-trivial builder.
 - **RAII guards** (`Drop`) for anything that must be released or restored.
 - **`Default` derive** plus `..Default::default()` struct update syntax.
 - **Caller-controlled resources**: borrow to read, take by value (or
@@ -309,7 +316,8 @@ Details and the replacement for each in `references/anti-patterns.md`.
 - `std::` paths for items that live in `core` or `alloc`.
 - A new module where a new workspace crate would do; `pub(crate)` on helpers
   that only the parent and its children use.
-- Proc macros, or `macro_rules!` for anything a trait or generic can express.
+- Authoring new proc-macro crates for one-off derives, or `macro_rules!` for
+  anything a trait or generic can express.
 - Tests whose subject is `std` or a dependency rather than this crate.
 - Non-additive cargo features and features that remove functionality
   (`no-std`, `no-serde`).
