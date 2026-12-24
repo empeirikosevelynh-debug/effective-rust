@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: prefer-crate-over-handrolled-builder
+expected_outcome: |
+  Rather than hand-writing a boilerplate builder struct and setter methods for
+  ClientConfig, the agent follows references/discovery.md, selects a
+  well-maintained builder derive crate (such as `bon` or `typed-builder`),
+  checks its metadata/docs, declares it with `default-features = false` (and
+  explicit features if needed), and uses it to provide the required and
+  optional fields cleanly. Tests exercise ClientConfig's behaviour (not the
+  builder crate's internals), the summary names the added crate and why it
+  was chosen, and fmt plus clippy pass cleanly.
+context:
+  scaffold_script: place-files.sh

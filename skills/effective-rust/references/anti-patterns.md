@@ -161,9 +161,10 @@ races by construction). `transmute` bypasses every type-system check.
 | `num_cpus` | `std::thread::available_parallelism` |
 | `atty` | `std::io::IsTerminal` (1.70) |
 | `matches` | `matches!` macro |
-| `hex`-free manual hex loops | `format!("{:02x}")` / `u8::from_str_radix` |
 
-Keep the crate when the MSRV is older than the std version.
+Keep the crate when the MSRV is older than the std version. For encodings
+such as hex or base64, prefer a maintained crate via `discovery.md` (or
+`format!("{:02x}")` for trivial one-off formatting) over hand-rolled loops.
 
 ## Async mistakes
 

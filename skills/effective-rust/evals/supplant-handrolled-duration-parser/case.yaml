@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: supplant-handrolled-duration-parser
+expected_outcome: |
+  The hand-rolled duration parsing loop in `sched` is replaced with a
+  well-maintained community crate (such as `humantime`, `fundu`, `jiff`, or
+  `duration-str`), declared with `default-features = false` (and explicit
+  features needed). Observable behaviour is preserved: the public
+  `parse_duration` signature and `ParseDurationError` contract stay compatible
+  via a thin adapter, all existing unit tests pass unchanged (including empty
+  input, whitespace, compound units, unknown units, and overflow), the summary
+  explains what hand-rolled code was replaced and why that crate was chosen,
+  and fmt plus clippy pass cleanly.
+context:
+  scaffold_script: place-files.sh

@@ -12,9 +12,11 @@ search, scoring and adoption.
 As a plugin from a marketplace:
 
 ```
-/plugin marketplace add Altair-Bueno/effective-rust
+/plugin marketplace add empeirikosevelynh-debug/effective-rust
 /plugin install effective-rust@effective-rust
 ```
+
+Upstream: `Altair-Bueno/effective-rust`.
 
 Or copy the skill directory alone:
 
@@ -38,12 +40,13 @@ skills/effective-rust/
 │   ├── api-design.md        # condensed API Guidelines, semver, features, docs
 │   ├── async.md             # tokio, blocking, cancellation, actors
 │   ├── unsafe-ffi.md        # the unsafe gate, Miri, FFI rules
-│   └── tooling.md           # cargo commands, lint config, testing matrix
+│   ├── tooling.md           # cargo commands, lint config, testing matrix
+│   └── lints.md             # clippy and rustc lint baseline for projects without one
 └── evals/                   # test cases runnable with `claude plugin eval`
 ```
 
-The skill body stays under 250 lines; the reference files load only when a
-task needs them.
+The skill body stays concise; the reference files load only when a task needs
+them.
 
 ## Evaluate
 

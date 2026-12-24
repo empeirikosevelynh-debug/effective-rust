@@ -32,29 +32,22 @@ Full URLs live in `resources.md`.
 
 ## Companion skills (Claude Code)
 
-Install these alongside effective-rust. They are part of the process, not
-optional extras. Use them when they are available; when they are not, run
-the same steps against the sources above (`cargo search`, `cargo info`,
-docs.rs, the crate's repository, RustSec) and still stop at a shortlist.
+Install these alongside effective-rust (exact install commands live in
+`resources.md`). They are part of the process, not optional extras. Use them
+when they are available; when they are not, run the same steps against the
+sources above (`cargo search`, `cargo info`, docs.rs, the crate's repository,
+RustSec) and still stop at a shortlist.
 
-- **actionbook/rust-skills** (enabled)
-  Skills-only: `npx skills add actionbook/rust-skills`
-  Full plugin (hooks + auto meta-cognition + background agents):
-  `/plugin marketplace add actionbook/rust-skills`
-  then `/plugin install rust-skills@rust-skills`
+- **actionbook/rust-skills** — Provides the three-layer router
+  (`rust-router`), live crate/version/docs fetching (`rust-learner`,
+  `/crate-info`, `/docs`), coding guidelines, domain packs, and dynamic
+  skills generated from `Cargo.toml` via `/sync-crate-skills`. Prefer it for
+  live version and docs signals.
 
-  Provides the three-layer router (`rust-router`), live crate/version/docs
-  fetching (`rust-learner`, `/crate-info`, `/docs`), coding guidelines,
-  ownership/concurrency/error/performance skills, domain packs, and dynamic
-  skills generated from `Cargo.toml` via `/sync-crate-skills`. Complements
-  this skill's idiomatic gates with real-time ecosystem data and deeper
-  problem tracing. Prefer it for live version and docs signals.
-
-- **rust-crate-discovery** (`full-stack-skills/rust-skills`)
-  `npx skills add full-stack-skills/rust-skills --skill rust-crate-discovery -a claude-code`
-  Searches crates.io and scores candidates (crates.io + docs.rs + GitHub +
-  RustSec) across adoption, maintenance, docs, maturity, community and
-  licence. Flags red concerns. Run it on the shortlist, not on every hit.
+- **rust-crate-discovery** (`full-stack-skills/rust-skills`) — Searches
+  crates.io and scores candidates (crates.io + docs.rs + GitHub + RustSec)
+  across adoption, maintenance, docs, maturity, community and licence. Flags
+  red concerns. Run it on the shortlist, not on every hit.
 
   **Liberal-adoption interpretation:** `rust-crate-discovery` measures *health*,
   not *fitness* or modernity, and weights adoption/maturity heavily (including
@@ -62,38 +55,29 @@ docs.rs, the crate's repository, RustSec) and still stop at a shortlist.
   release history, `0.x` version, or small contributor count automatically
   push you back to hand-rolling. A modern, niche, or newer crate with clean
   APIs, good docs, active maintenance (or a trusted maintainer's track
-  record), an acceptable licence, and no RustSec advisories is welcome. Keep
-  hard blocks strictly for active RustSec advisories, missing auditable source
-  repositories, missing or disallowed licences, and genuinely abandoned crates
-  when a maintained alternative exists.
+  record), an acceptable licence, and no RustSec advisories is welcome. If a
+  crate is hosted on a non-GitHub forge (Codeberg, GitLab, sourcehut),
+  inspect the linked repository directly rather than penalising missing
+  GitHub signals. Keep hard blocks strictly for active RustSec advisories,
+  missing auditable source repositories, missing or disallowed licences, and
+  genuinely abandoned crates when a maintained alternative exists.
 
-- **github-deep-research** (`bytedance/deer-flow`)
-  `npx skills add bytedance/deer-flow --skill github-deep-research -a claude-code`
-  Progressive multi-round analysis. Round 1 is fast GitHub API data
-  (summary, README, tree, commits, issues); later rounds add discovery and
-  deeper investigation only as needed. Use it on the top 1–3 candidates,
-  not every hit.
+- **github-deep-research** (`bytedance/deer-flow`) — Progressive multi-round
+  analysis. Round 1 is fast GitHub API data (summary, README, tree, commits,
+  issues); later rounds add discovery and deeper investigation only as needed.
+  Use it on the top 1–3 candidates, not every hit.
 
-- **BeautifulRust** (`morganlinton/BeautifulRust`)
-  `/plugin marketplace add morganlinton/BeautifulRust`
-  then `/plugin install beautiful-rust@beautiful-rust`
-  Core for writing and reviewing once a crate is chosen. Idiomatic
-  patterns, review with citations and fixes, plus a tested clippy config.
+- **BeautifulRust** (`morganlinton/BeautifulRust`) — Core for writing and
+  reviewing once a crate is chosen. Idiomatic patterns, review with citations
+  and fixes, plus a tested clippy config.
 
-- **rust-anything** (`erkamyaman/rust-anything`)
-  Skills-only: `npx skills add erkamyaman/rust-anything -g -a claude-code`
-  Full plugin (skill + MCP server):
-  `/plugin marketplace add erkamyaman/rust-anything`
-  then `/plugin install rust-anything@rust-anything`
-  (requires the CLI on `PATH`: `cargo install rust-anything`, or
-  `npm install -g rust-anything`).
-
-  Owns the ground-truth loop for porting or migrating code from another
-  language (TS/JS, Python, Go, C, Ruby, Java, Kotlin, PHP, C#, PowerShell,
-  Swift) to Rust — `worth-it`, `record`/`diff`/`gate`, `whole-app`, and
-  spec-first new CLIs (`new`/`spec check`). Keep it scoped to verification
-  and migration workflow; let this file govern crate selection and
-  `effective-rust` govern the Rust code you write.
+- **rust-anything** (`erkamyaman/rust-anything`, requires the `rust-anything`
+  CLI on `PATH`) — Owns the ground-truth loop for porting or migrating code
+  from another language (TS/JS, Python, Go, C, Ruby, Java, Kotlin, PHP, C#,
+  PowerShell, Swift) to Rust: `worth-it`, `record`/`diff`/`gate`, `whole-app`,
+  and spec-first new CLIs (`new`/`spec check`). Keep it scoped to
+  verification and migration workflow; let this file govern crate selection
+  and `effective-rust` govern the Rust code you write.
 
 ## Workflow
 
@@ -121,7 +105,8 @@ hand-rolled code** that a well-maintained, modern crate can cleanly supplant.
 6. Check **RustSec** and the crate's maintenance signals (recent commits,
    bus factor, licence). Also check MSRV against the project's
    `rust-version`, transitive size (`cargo tree -p <crate>`), and whether
-   the project uses `default-features = false`.
+   the project uses `default-features = false` (confirm whether `std`, TLS,
+   or platform features must be re-enabled explicitly when defaults are off).
 7. Once chosen, implement and review with **BeautifulRust**,
    **actionbook/rust-skills** (for deeper tracing), and the rest of this
    skill. Declare the dependency as `tooling.md` and `SKILL.md` already

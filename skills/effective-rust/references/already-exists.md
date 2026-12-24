@@ -2,9 +2,10 @@
 
 Use this file whenever you are about to write a helper or add a dependency.
 Column one is the thing agents keep hand-writing; column two is what to use
-instead. Version numbers mark items newer than Rust 1.70, so check the
-project's `rust-version` before using them. If none of these tables name
-what you need, follow `discovery.md` before writing the helper yourself.
+instead. Version numbers mark items newer than Rust 1.70 (table last
+reviewed through Rust 1.87), so check the project's `rust-version` before
+using them. If none of these tables name what you need, follow `discovery.md`
+before writing the helper yourself.
 
 ## Standard library
 
