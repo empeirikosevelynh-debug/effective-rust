@@ -59,7 +59,9 @@ workspace = true
   (opt-in single lints only, never the whole group), `clippy::cargo`.
 - `clippy.toml` holds `msrv = "1.xx"` so clippy does not suggest APIs newer
   than the MSRV, plus thresholds such as `too-many-arguments-threshold`.
-- `-D warnings` belongs on the CI command line, not in source.
+- Deny warnings in CI, not in source:
+  `CARGO_BUILD_WARNINGS=deny cargo clippy --all-targets`, or
+  `cargo clippy --all-targets -- -D warnings` before Cargo 1.97.
 - Prefer `#[expect(lint, reason = "..")]` over `#[allow]`; it errors once the
   lint no longer fires.
 - Learn what a lint protects against before touching it:
