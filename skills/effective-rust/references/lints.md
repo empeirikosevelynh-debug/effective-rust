@@ -22,7 +22,7 @@ that does not exist on the project's toolchain produces an
   Pre-existing warnings elsewhere are the user's call; list the counts.
 - If a `[lints]` table exists, it wins. Propose missing entries from this
   list in your summary instead of editing the table.
-- `-D warnings` stays on the CI command line, never in source.
+- Deny warnings in CI, never in source. `anti-patterns.md` has the command.
 
 ## Baseline `Cargo.toml`
 
@@ -63,7 +63,6 @@ alloc_instead_of_core = "warn"
 # conventions
 use_self = "warn"                    # nursery: Self inside impl blocks
 unused_trait_names = "warn"          # use Trait as _ when only methods are used
-redundant_pub_crate = "warn"         # nursery: pub(crate) where private would do
 pub_without_shorthand = "warn"
 mod_module_files = "warn"            # foo.rs + foo/, not foo/mod.rs
 unnecessary_self_imports = "warn"
@@ -117,21 +116,25 @@ allow-dbg-in-tests = true
 allow-print-in-tests = true
 ```
 
-## Per-crate overrides
+## Per-crate exceptions
 
-Binaries legitimately print and exit:
+Cargo refuses a `[lints.clippy]` table beside `workspace = true` ("cannot
+override `workspace.lints`"), so a member cannot change single levels in its
+`Cargo.toml`. Put the exception at the top of the target that needs it. A
+program legitimately prints, so its `main.rs` may begin with:
 
-```toml
-[lints]
-workspace = true
-
-[lints.clippy]
-print_stdout = "allow"
-print_stderr = "allow"
-exit = "allow"
+```rust
+#![expect(
+    clippy::print_stdout,
+    clippy::print_stderr,
+    reason = "a command line program prints its results and errors"
+)]
 ```
 
-Keep overrides in `Cargo.toml`, one place, never as source attributes.
+A `lib.rs` in the same package keeps the full list. Name only lints that
+fire, because an `expect` without a hit is a warning itself. `exit` needs no
+exception: it leaves `main` alone. A single crate without a workspace changes
+the level in its own `[lints]` table instead.
 
 ## Notes on the stricter entries
 
@@ -141,13 +144,16 @@ Keep overrides in `Cargo.toml`, one place, never as source attributes.
 - `as_conversions` fires on every `as`, including `u8 as char` and pointer
   casts. Prefer `From`/`TryFrom`/`char::from`; `expect` the rest with a
   reason.
-- `redundant_pub_crate` and `use_self` are nursery lints: occasional false
-  positives, no false negatives. Fix or `expect` with a reason.
+- `use_self` is a nursery lint: occasional false positives, no false
+  negatives. Fix or `expect` with a reason.
 - `missing_docs` makes every `pub` item need a doc comment. That is the
   point: an item that is not worth documenting is not worth exporting.
 - `unused_crate_dependencies` is deliberately absent: it misfires on
   dev-dependencies used only by some targets. `string_to_string` is absent
   because clippy removed it in favour of `implicit_clone` (in `pedantic`).
+  `redundant_pub_crate` is absent because it contradicts `unreachable_pub`:
+  for an item that two private modules share, it asks for `pub`, and
+  `unreachable_pub` asks for `pub(crate)`.
 - `cargo_common_metadata` wants `description`, `license`, `repository`,
   `readme`, `keywords` and `categories`. It skips crates marked
   `publish = false`, the right marker for internal workspace members anyway.

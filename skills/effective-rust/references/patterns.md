@@ -496,8 +496,8 @@ express, such as implementing a trait for every integer type:
 
 ```rust
 macro_rules! impl_encode_int {
-    (20 20 12 61 79 80 81 701 33 98 100 204 250 395 398 399 400 702:ty),* 20 20 12 61 79 80 81 701 33 98 100 204 250 395 398 399 400 702,)?) => {20 20 12 61 79 80 81 701 33 98 100 204 250 395 398 399 400 702
-        impl Encode for  {
+    ($($t:ty),* $(,)?) => {$(
+        impl Encode for $t {
             fn encode(&self, out: &mut Vec<u8>) { out.extend_from_slice(&self.to_be_bytes()); }
         }
     )*};

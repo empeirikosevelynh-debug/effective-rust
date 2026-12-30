@@ -123,8 +123,12 @@ both.
 
 **Why:** a new toolchain adds a lint and every downstream build breaks.
 
-**Instead:** `-D warnings` on the CI command line (`RUSTFLAGS` or
-`cargo clippy -- -D warnings`), and per-lint levels in `[lints]`.
+**Instead:** deny them in CI with
+`CARGO_BUILD_WARNINGS=deny cargo clippy --all-targets`, and set per-lint
+levels in `[lints]`. This covers Cargo's own warnings too. Since Cargo 1.100
+one of them names a workspace member without `[lints] workspace = true`,
+where none of the shared lints apply. `cargo clippy -- -D warnings` lets that
+pass. Keep that form only for Cargo before 1.97, which ignores the variable.
 
 ## `#[allow(..)]` to silence lints
 
